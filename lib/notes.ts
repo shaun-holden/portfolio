@@ -20,6 +20,7 @@ export const notes: Note[] = [
     slug: "the-backup-nobody-looked-at",
     title: "My AI researcher found a problem I didn't know I had",
     publishAt: "2026-12-08T10:00:00-05:00",
+    linkedinUrl: "https://lnkd.in/p/eqz7fB9t",
     summary: "\"Nothing has gone wrong yet\" isn't a security plan. The riskiest parts of a system are often the ones that quietly work.",
     body: [
       "One of the agents on my AI coding team can't change a single line of code. It only reads. Before we built a new weekly backup, I asked it to check what already existed.",
@@ -38,6 +39,7 @@ export const notes: Note[] = [
     slug: "the-agent-that-cant-touch-anything",
     title: "The agent that can't touch anything",
     publishAt: "2026-12-01T10:00:00-05:00",
+    linkedinUrl: "https://lnkd.in/p/ei2NyVcX",
     summary: "The most useful agent on my AI team can't change a single line of code.",
     body: [
       "The most useful agent on my AI team can't change a single line of code.",
@@ -51,6 +53,7 @@ export const notes: Note[] = [
     slug: "tests-that-lie",
     title: "Tests that lie",
     publishAt: "2026-11-24T10:00:00-05:00",
+    linkedinUrl: "https://lnkd.in/p/eYWCVeBX",
     summary: "A passing test isn't proof of anything until you've seen it fail.",
     body: [
       "A passing test isn't proof of anything until you've seen it fail.",
@@ -63,6 +66,7 @@ export const notes: Note[] = [
     slug: "the-changed-brief",
     title: "The changed brief",
     publishAt: "2026-11-17T10:00:00-05:00",
+    linkedinUrl: "https://lnkd.in/p/eK2Qngir",
     summary: "One of my AI agents missed five fixes. The code wasn't the problem. The handoff was.",
     body: [
       "One of my AI agents missed five fixes last week. The code wasn't the problem.",
@@ -75,6 +79,7 @@ export const notes: Note[] = [
     slug: "coach-by-day",
     title: "Elite gymnastics coach by day. Manager of six AI coding agents by night.",
     publishAt: "2026-11-14T10:00:00-05:00",
+    linkedinUrl: "https://lnkd.in/p/eN7bi5aG",
     summary: "Every athlete has one job, nobody competes without the coach's OK, and every fall becomes a drill. My AI agents work the same way.",
     body: [
       "I coach elite gymnasts. I also run a live gym-management app with real customer payments, built and maintained with a team of six AI coding agents.",
