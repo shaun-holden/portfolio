@@ -17,6 +17,24 @@ export const LINKEDIN_PROFILE = "https://linkedin.com/in/deshaun-holden-17791011
 
 export const notes: Note[] = [
   {
+    slug: "the-backup-nobody-looked-at",
+    title: "My AI researcher found a problem I didn't know I had",
+    publishAt: "2026-12-08T10:00:00-05:00",
+    summary: "\"Nothing has gone wrong yet\" isn't a security plan. The riskiest parts of a system are often the ones that quietly work.",
+    body: [
+      "One of the agents on my AI coding team can't change a single line of code. It only reads. Before we built a new weekly backup, I asked it to check what already existed.",
+      "It found a daily backup I'd forgotten about. It worked. It was also unencrypted, and the login it used could change anything in the database.",
+      "Nothing had gone wrong. But \"nothing has gone wrong yet\" isn't a security plan.",
+      "What we changed:",
+      "→ Backups are encrypted, and only I hold the key.",
+      "→ The backup uses a login that can only read.",
+      "→ We proved an encrypted copy restores before deleting the old ones.",
+      "→ The old password was replaced.",
+      "The lesson: the riskiest parts of a system are often the ones that quietly work, because nobody looks at them.",
+      "What's something in your setup that works, but nobody has looked at in a while?",
+    ],
+  },
+  {
     slug: "the-agent-that-cant-touch-anything",
     title: "The agent that can't touch anything",
     publishAt: "2026-12-01T10:00:00-05:00",
