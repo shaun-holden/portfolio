@@ -181,7 +181,7 @@ export default function AITeam() {
                 ))}
               </ul>
               <a
-                href="/contact"
+                href={`/contact?package=${encodeURIComponent(`AI ${p.title}`)}`}
                 className={`mt-auto block rounded-xl py-3.5 text-center text-sm font-semibold transition-colors ${
                   p.featured
                     ? "bg-white text-indigo-600 hover:bg-indigo-50"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 // ─── YOUR FORMSPREE ENDPOINT ──────────────────────────────────────────────────
@@ -40,6 +40,19 @@ const contactLinks = [
   },
 ];
 
+// ─── Packages for the "Interested in" field ───────────────────────────────────
+// Buttons elsewhere link here with ?package=<name> to pre-select one.
+const PACKAGES = [
+  "Not sure yet",
+  "AI Team Setup",
+  "AI Setup + Training",
+  "AI Monthly Support",
+  "Business Website",
+  "Web Application",
+  "Online Ordering System",
+  "Ongoing Maintenance",
+];
+
 // ─── Form state type ──────────────────────────────────────────────────────────
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -50,13 +63,20 @@ const fadeUp = {
 
 export default function Contact() {
   // Track what the user has typed into each field
-  const [fields, setFields] = useState({ name: "", email: "", message: "" });
+  const [fields, setFields] = useState({ name: "", email: "", interested_in: "Not sure yet", message: "" });
+
+  // Pre-select the package from the link the visitor clicked (e.g. /contact?package=Web%20Application)
+  useEffect(() => {
+    const pkg = new URLSearchParams(window.location.search).get("package");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (pkg && PACKAGES.includes(pkg)) setFields((prev) => ({ ...prev, interested_in: pkg }));
+  }, []);
   // Track where we are in the submission lifecycle
   const [status, setStatus] = useState<Status>("idle");
 
   // Generic change handler — works for any input/textarea
   // e.target.name matches the `name` attribute on each field
-  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
     setFields((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   }
 
@@ -74,7 +94,7 @@ export default function Contact() {
 
       if (res.ok) {
         setStatus("success");
-        setFields({ name: "", email: "", message: "" }); // clear the form
+        setFields({ name: "", email: "", interested_in: "Not sure yet", message: "" }); // clear the form
       } else {
         setStatus("error");
       }
@@ -208,6 +228,24 @@ export default function Contact() {
                     placeholder="jane@example.com"
                     className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-indigo-400 focus:bg-white focus:ring-2 focus:ring-indigo-100"
                   />
+                </div>
+
+                {/* Interested in */}
+                <div className="mb-5">
+                  <label htmlFor="interested_in" className="mb-1.5 block text-sm font-semibold text-gray-700">
+                    Interested in
+                  </label>
+                  <select
+                    id="interested_in"
+                    name="interested_in"
+                    value={fields.interested_in}
+                    onChange={handleChange}
+                    className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-base text-gray-900 outline-none transition-all focus:border-indigo-400 focus:bg-white focus:ring-2 focus:ring-indigo-100 sm:text-sm"
+                  >
+                    {PACKAGES.map((p) => (
+                      <option key={p} value={p}>{p}</option>
+                    ))}
+                  </select>
                 </div>
 
                 {/* Message field */}

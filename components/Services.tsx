@@ -361,7 +361,7 @@ function ServiceCard({ service }: { service: (typeof services)[0] }) {
 
       {/* CTA Button */}
       <a
-        href="/contact"
+        href={`/contact?package=${encodeURIComponent(title)}`}
         style={{
           marginTop: "auto",
           display: "block",
