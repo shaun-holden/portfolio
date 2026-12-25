@@ -13,7 +13,7 @@ const sites = [
       "Gymnastics and tumbling gym in Lilburn, GA: programs, teams, camps, trial class booking, and links to the gym's app and parent portal.",
     url: "https://www.tntgym.org/",
     domain: "tntgym.org",
-    image: "",
+    image: "/websites/tntgym.png",
     gradient: "from-rose-500 via-red-500 to-orange-500",
   },
   {
@@ -22,7 +22,7 @@ const sites = [
       "Youth sports nonprofit: mission, programs, scholarships, volunteer and partner sign-up, and online donations through Stripe.",
     url: "https://holdenfoundationforkidssports.com/",
     domain: "holdenfoundationforkidssports.com",
-    image: "",
+    image: "/websites/holden-foundation.png",
     gradient: "from-emerald-500 via-teal-500 to-cyan-600",
   },
   {
@@ -31,7 +31,7 @@ const sites = [
       "Mobile notary and loan signing service in Jacksonville, FL, with online booking, add-ons, scheduling and payment.",
     url: "https://sophisticatedsignatures.com/",
     domain: "sophisticatedsignatures.com",
-    image: "",
+    image: "/websites/sophisticated-signatures.png",
     gradient: "from-slate-700 via-slate-800 to-gray-900",
   },
 ];
