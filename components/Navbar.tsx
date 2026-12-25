@@ -9,6 +9,7 @@ const navLinks = [
   { label: "Home",     href: "/"         },
   { label: "Work",     href: "/work"     },
   { label: "AI Teams", href: "/ai-teams" },
+  { label: "Notes",    href: "/notes"    },
   { label: "Services", href: "/services" },
   { label: "Contact",  href: "/contact"  },
 ];

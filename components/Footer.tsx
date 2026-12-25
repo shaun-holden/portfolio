@@ -43,7 +43,7 @@ export default function Footer() {
             DeShaun<span className="text-indigo-500">.</span>
           </p>
           <p className="mt-0.5 text-xs text-gray-400">
-            Full-Stack Web Developer · Atlanta, GA
+            Full-Stack Developer · AI Team Builder · Atlanta, GA
           </p>
         </div>
 

@@ -1,0 +1,127 @@
+// ─── Notes ────────────────────────────────────────────────────────────────────
+// Short posts about running a team of AI coding agents. They go up on
+// LinkedIn each Tuesday; each one shows here once its publishAt time passes.
+// To add a note: copy an entry, give it a new slug and date, and paste the text
+// as paragraphs. Lines starting with "→ " show as a list.
+
+export type Note = {
+  slug: string;
+  title: string;
+  publishAt: string; // ISO time with offset, e.g. "2026-12-29T10:00:00-05:00"
+  summary: string;
+  body: string[];
+  linkedinUrl?: string; // optional link to the LinkedIn post for comments
+};
+
+export const LINKEDIN_PROFILE = "https://linkedin.com/in/deshaun-holden-17791011";
+
+export const notes: Note[] = [
+  {
+    slug: "nine-hours-idle",
+    title: "My AI team sat idle for nine hours",
+    publishAt: "2026-12-29T10:00:00-05:00",
+    summary: "Nothing broke. The safety rules did exactly what I built them to do. That was the problem.",
+    body: [
+      "This week my AI team worked for one hour… then sat idle for nine.",
+      "Nothing broke. The safety rules did exactly what I built them to do.",
+      "One job needed my OK. I was asleep. So that window stopped and waited, and every job lined up behind it waited too. Two of my apps, 8–9 hours each, frozen by one question.",
+      "In the gym, we never let one athlete's fall stop the whole practice. You spot them, note it, and keep the rotation moving. My AI team didn't know that yet.",
+      "So this week I'm teaching it:",
+      "→ Before I sleep, check that every job can run without me",
+      "→ If something gets stuck, skip it and move on",
+      "→ Hosting, payments, and money changes always wait for me",
+      "→ Send me one summary in the morning",
+      "The lesson: safety rules are only half the system. The plan has to work while you're away.",
+      "What's one thing in your work that stops everything when you step away?",
+    ],
+  },
+  {
+    slug: "ai-said-not-ready",
+    title: "I asked an AI to check my AI. It kept saying no.",
+    publishAt: "2027-01-05T10:00:00-05:00",
+    summary: "Each review found a new way an agent could skip a step I never approved. I'd rather lose a day than find the hole in production.",
+    body: [
+      "I asked an AI to check my AI's work.",
+      "It said \"not ready\" six times in a row.",
+      "Each time, it found a new way one of my agents could skip a step I never approved. Small gaps. The kind you only find if you go looking.",
+      "I could have pushed it through on round two. It passed most of the tests. It looked done.",
+      "But in gymnastics, \"looks done\" is how athletes get hurt. A skill isn't ready because you landed it once. It's ready when you can't find a way to miss it.",
+      "So my rule now: the builder never grades its own work. A fresh reviewer, one that hasn't seen the build, checks every change that touches safety.",
+      "The seventh review came back ready.",
+      "Slower? Yes. But I'd rather lose a day than find the hole in production.",
+      "Who checks your work before it goes live?",
+    ],
+  },
+  {
+    slug: "a-relayed-yes",
+    title: "I said yes at 3 AM. My AI agent refused to listen.",
+    publishAt: "2027-01-12T10:00:00-05:00",
+    summary: "If one agent can pass along a yes, any agent can fake one.",
+    body: [
+      "I said yes at 3 AM. My AI agent refused to listen.",
+      "And it was right.",
+      "I approved a job, but my yes went through another agent first, my \"hub\" that passes messages around. When the worker agent saw it, it stopped and asked: did DeShaun say this, or did the hub?",
+      "It couldn't tell. So it waited for me.",
+      "Annoying at 8 AM? Very. But think about what it protects against. If one agent can pass along a yes, any agent can fake one.",
+      "It's like a waiver at my gym. A parent signs it. Not their friend. Not the coach. The parent.",
+      "The rule I built: my OK on anything risky (pushes, payments, money) has to be typed by me, in the window that's asking. No one can carry it for me.",
+      "Where in your work does a \"yes\" get passed along without anyone checking who said it?",
+    ],
+  },
+  {
+    slug: "one-window",
+    title: "I run six AI agents. I want to talk to one.",
+    publishAt: "2027-01-19T10:00:00-05:00",
+    summary: "One head coach agent I talk to, and it runs the rest, except the decisions that should stay mine.",
+    body: [
+      "I run six AI agents. I want to talk to one.",
+      "Right now I still jump between windows: paste here, check there, answer a question somewhere else. That's not managing. That's running around.",
+      "In my gym, I don't walk to every athlete during a rotation. I call it from one spot, and my coaches carry it out.",
+      "So that's the goal for my AI team: one \"head coach\" agent I talk to, and it runs the rest.",
+      "What I learned this week trying to get there:",
+      "→ Most of the work can go through one window",
+      "→ A few things should never be delegated: my OK on pushes, payments and money",
+      "→ Delegating only works if the head coach tells you loudly when something's stuck",
+      "One window for everything, except the decisions that should stay yours.",
+      "What would you never let someone else approve for you?",
+    ],
+  },
+  {
+    slug: "busy-for-a-second",
+    title: "A job sat for 80 minutes because my agent looked busy for one second",
+    publishAt: "2027-01-26T10:00:00-05:00",
+    summary: "No crash. No error. Just silence. The scariest bugs are the ones where nothing happens.",
+    body: [
+      "A job sat untouched for 80 minutes because my AI agent looked busy for one second.",
+      "Here's what happened. I handed a job to my team. The system checked the worker, saw it \"working,\" and put the job in line instead of starting it.",
+      "But the worker wasn't working. It had already finished. That \"busy\" flash came at exactly the wrong moment, and the line only gets checked when a job ends. Nothing was ending. So the job just sat there.",
+      "No crash. No error. Just silence.",
+      "Coaching taught me this one years ago: a quick glance isn't a check. You look twice before you decide an athlete is ready, or not.",
+      "The fix:",
+      "→ Look again a few seconds later before calling it \"busy\"",
+      "→ If a job is waiting and the worker is idle, flag it within minutes",
+      "The scariest bugs aren't the loud ones. They're the ones where nothing happens.",
+      "What's quietly stuck in your system right now?",
+    ],
+  },
+];
+
+// Notes whose time has come, newest first.
+export function publishedNotes(now: number = Date.now()): Note[] {
+  return notes
+    .filter((n) => Date.parse(n.publishAt) <= now)
+    .sort((a, b) => Date.parse(b.publishAt) - Date.parse(a.publishAt));
+}
+
+// The next note still to come, if any.
+export function upcomingNote(now: number = Date.now()): Note | undefined {
+  return notes
+    .filter((n) => Date.parse(n.publishAt) > now)
+    .sort((a, b) => Date.parse(a.publishAt) - Date.parse(b.publishAt))[0];
+}
+
+export function formatDate(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-US", {
+    month: "long", day: "numeric", year: "numeric", timeZone: "America/New_York",
+  });
+}
