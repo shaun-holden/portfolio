@@ -17,6 +17,19 @@ export const LINKEDIN_PROFILE = "https://linkedin.com/in/deshaun-holden-17791011
 
 export const notes: Note[] = [
   {
+    slug: "the-agent-that-cant-touch-anything",
+    title: "The agent that can't touch anything",
+    publishAt: "2026-12-01T10:00:00-05:00",
+    summary: "The most useful agent on my AI team can't change a single line of code.",
+    body: [
+      "The most useful agent on my AI team can't change a single line of code.",
+      "It's my researcher. Before any developer agent builds something, the researcher reads the code involved and writes down the facts: what the page checks, what the fix would touch, what could break.",
+      "The developer starts from what's actually there instead of guessing.",
+      "When it's idle, it audits the app. In one night it found a crash, invite links sending families to the wrong gym, and a billing gap. All were caught before a customer noticed.",
+      "Sometimes the best thing to give an AI is less power.",
+    ],
+  },
+  {
     slug: "tests-that-lie",
     title: "Tests that lie",
     publishAt: "2026-11-24T10:00:00-05:00",
