@@ -17,6 +17,18 @@ export const LINKEDIN_PROFILE = "https://linkedin.com/in/deshaun-holden-17791011
 
 export const notes: Note[] = [
   {
+    slug: "tests-that-lie",
+    title: "Tests that lie",
+    publishAt: "2026-11-24T10:00:00-05:00",
+    summary: "A passing test isn't proof of anything until you've seen it fail.",
+    body: [
+      "A passing test isn't proof of anything until you've seen it fail.",
+      "My AI tester agent has one rule: delete the code the test is supposed to protect, then run the test. If it still passes, the test is worthless and gets rewritten.",
+      "We've caught tests that passed for the wrong reason, like a duplicate check elsewhere quietly doing the work.",
+      "AI writes tests fast. Make it prove they work.",
+    ],
+  },
+  {
     slug: "the-changed-brief",
     title: "The changed brief",
     publishAt: "2026-11-17T10:00:00-05:00",
