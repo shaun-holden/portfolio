@@ -17,6 +17,18 @@ export const LINKEDIN_PROFILE = "https://linkedin.com/in/deshaun-holden-17791011
 
 export const notes: Note[] = [
   {
+    slug: "the-changed-brief",
+    title: "The changed brief",
+    publishAt: "2026-11-17T10:00:00-05:00",
+    summary: "One of my AI agents missed five fixes. The code wasn't the problem. The handoff was.",
+    body: [
+      "One of my AI agents missed five fixes last week. The code wasn't the problem.",
+      "My planning agent edited a task after I'd already handed it to a developer agent. The developer had read the old version. Nobody knew they were working from different instructions.",
+      "The rule now: a changed task is a new task. Every approval carries a fingerprint of the exact files I approved. If anything changes after my OK, the agent stops and asks again.",
+      "With AI agents, the dangerous bugs often aren't in the code. They're in the handoffs.",
+    ],
+  },
+  {
     slug: "coach-by-day",
     title: "Elite gymnastics coach by day. Manager of six AI coding agents by night.",
     publishAt: "2026-11-14T10:00:00-05:00",
