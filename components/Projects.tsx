@@ -14,7 +14,7 @@ const projects = [
     title: "GymHub",
     status: "In daily use",
     appStore: "https://apps.apple.com/us/app/gymhub-team-manager/id6773742640",
-    playStore: "",
+    playStore: "https://play.google.com/store/apps/details?id=live.gymhub.twa",
     description: "Real-world SaaS payment platform for competitive gymnastics programs. Gym owners and coaches collect and manage competition fees through a streamlined, Stripe-powered workflow.",
     tech: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Stripe", "Railway", "Tailwind CSS"],
     liveUrl: "https://gymhub.live",
@@ -61,7 +61,7 @@ const projects = [
     title: "School Bus Tracker",
     status: "In daily use",
     appStore: "https://apps.apple.com/us/app/school-bus-tracker/id6761801075",
-    playStore: "",
+    playStore: "https://play.google.com/store/apps/details?id=com.TopNotchTrainingCenter.SchoolBusTracker",
     description:
       "Real-time GPS tracking platform for school buses with role-based dashboards for parents, drivers, and admins. Features live maps, attendance tracking, and parent notifications.",
     tech: ["React", "TypeScript", "Vite", "Express", "PostgreSQL", "Drizzle", "Leaflet", "Stripe", "Tailwind CSS"],
