@@ -12,6 +12,9 @@ const projects = [
   {
     id: 0,
     title: "GymHub",
+    status: "In daily use",
+    appStore: "https://apps.apple.com/us/app/gymhub-team-manager/id6773742640",
+    playStore: "",
     description: "Real-world SaaS payment platform for competitive gymnastics programs. Gym owners and coaches collect and manage competition fees through a streamlined, Stripe-powered workflow.",
     tech: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Stripe", "Railway", "Tailwind CSS"],
     liveUrl: "https://gymhub.live",
@@ -56,6 +59,9 @@ const projects = [
   {
     id: 5,
     title: "School Bus Tracker",
+    status: "In daily use",
+    appStore: "https://apps.apple.com/us/app/school-bus-tracker/id6761801075",
+    playStore: "",
     description:
       "Real-time GPS tracking platform for school buses with role-based dashboards for parents, drivers, and admins. Features live maps, attendance tracking, and parent notifications.",
     tech: ["React", "TypeScript", "Vite", "Express", "PostgreSQL", "Drizzle", "Leaflet", "Stripe", "Tailwind CSS"],
@@ -184,7 +190,14 @@ function ProjectCard({ project }: { project: typeof projects[0] }) {
           ))}
         </div>
 
-        <div className="flex items-center gap-4 border-t border-gray-100 pt-5">
+        {(project.appStore || project.playStore) && (
+          <div className="mb-5 flex flex-wrap gap-2">
+            {project.appStore && <StoreButton href={project.appStore} small="Download on the" big="App Store" />}
+            {project.playStore && <StoreButton href={project.playStore} small="Get it on" big="Google Play" />}
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-gray-100 pt-5">
           {hasLiveUrl ? (
             <a
               href={project.liveUrl}
@@ -200,6 +213,12 @@ function ProjectCard({ project }: { project: typeof projects[0] }) {
           ) : (
             <span className={`text-sm ${project.status ? "font-semibold text-emerald-600" : "text-gray-300"}`}>
               {project.status ?? "Coming soon"}
+            </span>
+          )}
+
+          {hasLiveUrl && project.status && (
+            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+              {project.status}
             </span>
           )}
 
@@ -221,5 +240,26 @@ function ProjectCard({ project }: { project: typeof projects[0] }) {
         </div>
       </div>
     </motion.article>
+  );
+}
+
+// ─── StoreButton ──────────────────────────────────────────────────────────────
+// A simple dark store button (text only, no store logos).
+function StoreButton({ href, small, big }: { href: string; small: string; big: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-2 rounded-xl bg-gray-900 px-3.5 py-2 text-white transition-colors hover:bg-gray-700"
+    >
+      <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+      </svg>
+      <span className="leading-tight">
+        <span className="block text-[10px] text-white/70">{small}</span>
+        <span className="block text-sm font-semibold">{big}</span>
+      </span>
+    </a>
   );
 }
