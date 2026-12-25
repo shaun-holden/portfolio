@@ -231,8 +231,8 @@ export default function Contact() {
                 {status === "error" && (
                   <p className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">
                     Something went wrong. Please try emailing me directly at{" "}
-                    <a href="mailto:shaunm78@me.com" className="font-semibold underline">
-                      shaunm78@me.com
+                    <a href="mailto:info@deshaunholden.com" className="font-semibold underline">
+                      info@deshaunholden.com
                     </a>
                   </p>
                 )}
