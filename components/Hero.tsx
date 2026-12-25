@@ -73,7 +73,7 @@ export default function Hero() {
           className="flex flex-wrap items-center justify-center gap-4"
         >
           <a
-            href="#projects"
+            href="/work"
             // group — lets child elements react to the parent's hover state
             className="group inline-flex items-center gap-2 rounded-full bg-indigo-500 px-8 py-4 text-base font-semibold text-white shadow-lg transition-all duration-200 hover:bg-indigo-600 hover:shadow-indigo-200 hover:shadow-xl"
           >
@@ -90,7 +90,7 @@ export default function Hero() {
             </svg>
           </a>
           <a
-            href="#ai-team"
+            href="/ai-teams"
             className="inline-flex items-center gap-2 rounded-full border-2 border-indigo-500 px-8 py-[14px] text-base font-semibold text-indigo-600 transition-colors duration-200 hover:bg-indigo-50"
           >
             AI Team Setup

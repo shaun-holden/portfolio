@@ -87,7 +87,7 @@ export default function About() {
 
             {/* CTA link that scrolls to the contact section */}
             <a
-              href="#contact"
+              href="/contact"
               className="inline-flex items-center gap-2 font-semibold text-indigo-500 transition-colors hover:text-indigo-600"
             >
               Let&apos;s work together

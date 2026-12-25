@@ -181,7 +181,7 @@ export default function AITeam() {
                 ))}
               </ul>
               <a
-                href="#contact"
+                href="/contact"
                 className={`mt-auto block rounded-xl py-3.5 text-center text-sm font-semibold transition-colors ${
                   p.featured
                     ? "bg-white text-indigo-600 hover:bg-indigo-50"
@@ -196,7 +196,7 @@ export default function AITeam() {
 
         <p className="mt-12 text-center text-sm text-gray-500">
           Prices depend on your project and how many apps the team covers.{" "}
-          <a href="#contact" className="font-semibold text-indigo-500 underline underline-offset-4">
+          <a href="/contact" className="font-semibold text-indigo-500 underline underline-offset-4">
             Tell me about yours
           </a>{" "}
           for a quote.
