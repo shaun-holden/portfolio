@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 // ─── YOUR FORMSPREE ENDPOINT ──────────────────────────────────────────────────
@@ -12,8 +12,8 @@ const FORMSPREE_URL = "https://formspree.io/f/mzdawpon";
 // ─── Contact link data ────────────────────────────────────────────────────────
 const contactLinks = [
   {
-    label: "shaunm78@me.com",       // ← update if you want a different email shown
-    href: "mailto:shaunm78@me.com",
+    label: "info@deshaunholden.com",
+    href: "mailto:info@deshaunholden.com",
     icon: (
       <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
@@ -40,6 +40,19 @@ const contactLinks = [
   },
 ];
 
+// ─── Packages for the "Interested in" field ───────────────────────────────────
+// Buttons elsewhere link here with ?package=<name> to pre-select one.
+const PACKAGES = [
+  "Not sure yet",
+  "AI Team Setup",
+  "AI Setup + Training",
+  "AI Monthly Support",
+  "Business Website",
+  "Web Application",
+  "Online Ordering System",
+  "Ongoing Maintenance",
+];
+
 // ─── Form state type ──────────────────────────────────────────────────────────
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -50,13 +63,20 @@ const fadeUp = {
 
 export default function Contact() {
   // Track what the user has typed into each field
-  const [fields, setFields] = useState({ name: "", email: "", message: "" });
+  const [fields, setFields] = useState({ name: "", email: "", interested_in: "Not sure yet", message: "" });
+
+  // Pre-select the package from the link the visitor clicked (e.g. /contact?package=Web%20Application)
+  useEffect(() => {
+    const pkg = new URLSearchParams(window.location.search).get("package");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (pkg && PACKAGES.includes(pkg)) setFields((prev) => ({ ...prev, interested_in: pkg }));
+  }, []);
   // Track where we are in the submission lifecycle
   const [status, setStatus] = useState<Status>("idle");
 
   // Generic change handler — works for any input/textarea
   // e.target.name matches the `name` attribute on each field
-  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
     setFields((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   }
 
@@ -74,7 +94,7 @@ export default function Contact() {
 
       if (res.ok) {
         setStatus("success");
-        setFields({ name: "", email: "", message: "" }); // clear the form
+        setFields({ name: "", email: "", interested_in: "Not sure yet", message: "" }); // clear the form
       } else {
         setStatus("error");
       }
@@ -210,6 +230,24 @@ export default function Contact() {
                   />
                 </div>
 
+                {/* Interested in */}
+                <div className="mb-5">
+                  <label htmlFor="interested_in" className="mb-1.5 block text-sm font-semibold text-gray-700">
+                    Interested in
+                  </label>
+                  <select
+                    id="interested_in"
+                    name="interested_in"
+                    value={fields.interested_in}
+                    onChange={handleChange}
+                    className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-base text-gray-900 outline-none transition-all focus:border-indigo-400 focus:bg-white focus:ring-2 focus:ring-indigo-100 sm:text-sm"
+                  >
+                    {PACKAGES.map((p) => (
+                      <option key={p} value={p}>{p}</option>
+                    ))}
+                  </select>
+                </div>
+
                 {/* Message field */}
                 <div className="mb-6">
                   <label htmlFor="message" className="mb-1.5 block text-sm font-semibold text-gray-700">
@@ -231,8 +269,8 @@ export default function Contact() {
                 {status === "error" && (
                   <p className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">
                     Something went wrong. Please try emailing me directly at{" "}
-                    <a href="mailto:shaunm78@me.com" className="font-semibold underline">
-                      shaunm78@me.com
+                    <a href="mailto:info@deshaunholden.com" className="font-semibold underline">
+                      info@deshaunholden.com
                     </a>
                   </p>
                 )}

@@ -43,7 +43,7 @@ export default function Hero() {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="mb-4 text-sm font-semibold uppercase tracking-widest text-indigo-500"
         >
-          Full-Stack Web Developer · Atlanta, GA
+          Full-Stack Developer · AI Team Builder · Atlanta, GA
         </motion.p>
 
         {/* Main headline — your name, large and bold */}
@@ -63,16 +63,17 @@ export default function Hero() {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="mb-10 text-xl leading-relaxed text-gray-500 sm:text-2xl"
         >
-          I build custom web apps for small businesses. Available for freelance projects and open to full-time roles.
+          I build custom web apps for small businesses, and set up AI coding teams that build them with you. Elite gymnastics coach by day, manager of AI agents by night.
         </motion.p>
 
         {/* CTA button — scrolls to the Projects section */}
         <motion.div
           variants={fadeUp}
           transition={{ duration: 0.5, ease: "easeOut" }}
+          className="flex flex-wrap items-center justify-center gap-4"
         >
           <a
-            href="#projects"
+            href="/work"
             // group — lets child elements react to the parent's hover state
             className="group inline-flex items-center gap-2 rounded-full bg-indigo-500 px-8 py-4 text-base font-semibold text-white shadow-lg transition-all duration-200 hover:bg-indigo-600 hover:shadow-indigo-200 hover:shadow-xl"
           >
@@ -87,6 +88,12 @@ export default function Hero() {
             >
               <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
+          </a>
+          <a
+            href="/ai-teams"
+            className="inline-flex items-center gap-2 rounded-full border-2 border-indigo-500 px-8 py-[14px] text-base font-semibold text-indigo-600 transition-colors duration-200 hover:bg-indigo-50"
+          >
+            AI Team Setup
           </a>
         </motion.div>
       </motion.div>

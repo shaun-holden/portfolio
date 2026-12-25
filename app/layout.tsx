@@ -16,30 +16,32 @@ const inter = Inter({
 // This controls what Google sees AND what shows up when you share the link
 // on Slack, Twitter, LinkedIn, iMessage, etc.
 export const metadata: Metadata = {
-  title: "DeShaun Holden — Full-Stack Web Developer",
+  title: "DeShaun Holden — Full-Stack Developer & AI Team Builder",
   description:
-    "I build custom web apps for small businesses — ordering systems, invoicing tools, and booking platforms that save time and money.",
+    "I build custom web apps for small businesses and set up AI coding teams that build them with you — safely, with every change tested.",
   keywords: [
     "full-stack developer",
     "web developer Atlanta",
     "React developer",
     "Node.js developer",
     "freelance web developer",
+    "AI coding agents",
+    "AI development team setup",
   ],
   authors: [{ name: "DeShaun Holden" }],
   openGraph: {
-    title: "DeShaun Holden — Full-Stack Web Developer",
+    title: "DeShaun Holden — Full-Stack Developer & AI Team Builder",
     description:
-      "I build custom web apps for small businesses — ordering systems, invoicing tools, and booking platforms.",
+      "I build custom web apps for small businesses and set up AI coding teams that build them with you.",
     type: "website",
     locale: "en_US",
     images: [{ url: "https://www.deshaunholden.com/api/og", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "DeShaun Holden — Full-Stack Web Developer",
+    title: "DeShaun Holden — Full-Stack Developer & AI Team Builder",
     description:
-      "I build custom web apps for small businesses — ordering systems, invoicing tools, and booking platforms.",
+      "I build custom web apps for small businesses and set up AI coding teams that build them with you.",
     images: ["https://www.deshaunholden.com/api/og"],
   },
 };

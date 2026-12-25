@@ -1,5 +1,4 @@
 "use client";
-import { useRef } from "react";
 
 const services = [
   {
@@ -158,14 +157,14 @@ export default function Services() {
       >
         Prices vary based on complexity and timeline.{" "}
         <a
-          href="#contact"
+          href="/contact"
           style={{
             color: "#6366f1",
             textDecoration: "underline",
             textUnderlineOffset: "3px",
           }}
         >
-          Let's talk about your project
+          Let&apos;s talk about your project
         </a>{" "}
         for an accurate quote.
       </p>
@@ -362,7 +361,7 @@ function ServiceCard({ service }: { service: (typeof services)[0] }) {
 
       {/* CTA Button */}
       <a
-        href="#contact"
+        href={`/contact?package=${encodeURIComponent(title)}`}
         style={{
           marginTop: "auto",
           display: "block",

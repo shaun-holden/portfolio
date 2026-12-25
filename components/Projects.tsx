@@ -12,7 +12,10 @@ const projects = [
   {
     id: 0,
     title: "GymHub",
-    description: "Real-world SaaS payment platform for competitive gymnastics programs. Gym owners and coaches collect and manage competition fees through a streamlined, Stripe-powered workflow.",
+    status: "In daily use",
+    appStore: "https://apps.apple.com/us/app/gymhub-team-manager/id6773742640",
+    playStore: "https://play.google.com/store/apps/details?id=live.gymhub.twa",
+    description: "Gym management platform that runs a whole gym from one place: competitive teams with seasons, rosters, meet fees and payment plans, plus recreational classes with enrollment, tuition, waitlists and a front-desk POS. Parents pay through Stripe.",
     tech: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Stripe", "Railway", "Tailwind CSS"],
     liveUrl: "https://gymhub.live",
     githubUrl: "#",
@@ -21,24 +24,28 @@ const projects = [
     icon: (<svg className="h-12 w-12 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" /></svg>),
   },
   {
-    id: 4,
-    title: "Cookfectionary",
+    id: 6,
+    title: "Facility Booking",
     description:
-      "Full-stack catering platform with online ordering, real-time customer-admin messaging, Stripe payments, invoice management, and a photo gallery with lightbox.",
-    tech: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "Stripe", "Socket.IO", "Cloudinary", "Tailwind CSS"],
-    liveUrl: "https://cookfectionary-app-production.up.railway.app",
-    githubUrl: "https://github.com/shaun-holden/cookfectionary",
-    image: "/projects/cookfectionary.png",
-    gradient: "from-amber-400 via-orange-400 to-red-500",
+      "Booking and payments platform in daily use at a 25,000+ sq ft multi-sport facility: schedules, rentals, deposits and running balances, built and maintained with my AI coding team.",
+    tech: ["Next.js", "React", "TypeScript", "PostgreSQL", "Supabase", "Drizzle", "Stripe", "Playwright", "Tailwind CSS"],
+    liveUrl: "#",
+    githubUrl: "#",
+    image: "",
+    status: "In daily use · private",
+    gradient: "from-sky-400 via-blue-500 to-indigo-600",
     icon: (
       <svg className="h-12 w-12 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
       </svg>
     ),
   },
   {
     id: 5,
     title: "School Bus Tracker",
+    status: "In daily use",
+    appStore: "https://apps.apple.com/us/app/school-bus-tracker/id6761801075",
+    playStore: "https://play.google.com/store/apps/details?id=com.TopNotchTrainingCenter.SchoolBusTracker",
     description:
       "Real-time GPS tracking platform for school buses with role-based dashboards for parents, drivers, and admins. Features live maps, attendance tracking, and parent notifications.",
     tech: ["React", "TypeScript", "Vite", "Express", "PostgreSQL", "Drizzle", "Leaflet", "Stripe", "Tailwind CSS"],
@@ -167,7 +174,14 @@ function ProjectCard({ project }: { project: typeof projects[0] }) {
           ))}
         </div>
 
-        <div className="flex items-center gap-4 border-t border-gray-100 pt-5">
+        {(project.appStore || project.playStore) && (
+          <div className="mb-5 flex flex-wrap gap-2">
+            {project.appStore && <StoreButton href={project.appStore} small="Download on the" big="App Store" />}
+            {project.playStore && <StoreButton href={project.playStore} small="Get it on" big="Google Play" />}
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-gray-100 pt-5">
           {hasLiveUrl ? (
             <a
               href={project.liveUrl}
@@ -181,7 +195,15 @@ function ProjectCard({ project }: { project: typeof projects[0] }) {
               Live Demo
             </a>
           ) : (
-            <span className="text-sm text-gray-300">Coming soon</span>
+            <span className={`text-sm ${project.status ? "font-semibold text-emerald-600" : "text-gray-300"}`}>
+              {project.status ?? "Coming soon"}
+            </span>
+          )}
+
+          {hasLiveUrl && project.status && (
+            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+              {project.status}
+            </span>
           )}
 
           {hasLiveUrl && hasGithubUrl && <span className="text-gray-200">·</span>}
@@ -202,5 +224,26 @@ function ProjectCard({ project }: { project: typeof projects[0] }) {
         </div>
       </div>
     </motion.article>
+  );
+}
+
+// ─── StoreButton ──────────────────────────────────────────────────────────────
+// A simple dark store button (text only, no store logos).
+function StoreButton({ href, small, big }: { href: string; small: string; big: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-2 rounded-xl bg-gray-900 px-3.5 py-2 text-white transition-colors hover:bg-gray-700"
+    >
+      <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+      </svg>
+      <span className="leading-tight">
+        <span className="block text-[10px] text-white/70">{small}</span>
+        <span className="block text-sm font-semibold">{big}</span>
+      </span>
+    </a>
   );
 }

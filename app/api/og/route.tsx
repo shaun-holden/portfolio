@@ -109,7 +109,7 @@ export async function GET() {
             color: "#a5b4fc",
             letterSpacing: -0.5,
           }}>
-            Full-Stack Web Developer
+            Full-Stack Developer · AI Team Builder
           </div>
 
           {/* Divider line */}
@@ -128,7 +128,7 @@ export async function GET() {
             fontWeight: 400,
             opacity: 0.8,
           }}>
-            Custom web apps for small businesses · Atlanta, GA
+            Custom web apps and AI coding teams · Atlanta, GA
           </div>
         </div>
 

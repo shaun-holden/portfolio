@@ -2,13 +2,16 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const navLinks = [
-  { label: "About",    href: "#about"    },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills",   href: "#skills"   },
-  { label: "Services", href: "#services" },
-  { label: "Contact",  href: "#contact"  },
+  { label: "Home",     href: "/"         },
+  { label: "Work",     href: "/work"     },
+  { label: "AI Teams", href: "/ai-teams" },
+  { label: "Notes",    href: "/notes"    },
+  { label: "Services", href: "/services" },
+  { label: "Contact",  href: "/contact"  },
 ];
 
 export default function Navbar() {
@@ -16,6 +19,9 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   // true = mobile menu is open
   const [menuOpen, setMenuOpen] = useState(false);
+  // Current page, used to highlight the active tab
+  const pathname = usePathname();
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   // ── Scroll listener ─────────────────────────────────────────────────────────
   // useEffect runs after the component mounts in the browser.
@@ -49,32 +55,35 @@ export default function Navbar() {
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
 
         {/* ── Logo / name ─────────────────────────────────────────────────── */}
-        <a
-          href="#hero"
+        <Link
+          href="/"
           className={`text-lg font-bold tracking-tight transition-colors ${
             scrolled ? "text-gray-900" : "text-gray-900"
           }`}
         >
           DeShaun<span className="text-indigo-500">.</span>
-        </a>
+        </Link>
 
         {/* ── Desktop nav links (hidden on mobile) ────────────────────────── */}
         <ul className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a
+              <Link
                 href={link.href}
-                className="text-sm font-medium text-gray-500 transition-colors hover:text-indigo-600"
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className={`text-sm font-medium transition-colors hover:text-indigo-600 ${
+                  isActive(link.href) ? "text-indigo-600" : "text-gray-500"
+                }`}
               >
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
 
         {/* ── Desktop CTA button ───────────────────────────────────────────── */}
         <a
-          href="#contact"
+          href="/contact"
           className="hidden rounded-full bg-indigo-500 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-indigo-600 md:block"
         >
           Hire Me
@@ -118,18 +127,21 @@ export default function Navbar() {
             <ul className="flex flex-col px-6 py-4 gap-1">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     onClick={handleLinkClick}
-                    className="block rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-indigo-50 hover:text-indigo-600"
+                    aria-current={isActive(link.href) ? "page" : undefined}
+                    className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors hover:bg-indigo-50 hover:text-indigo-600 ${
+                      isActive(link.href) ? "bg-indigo-50 text-indigo-600" : "text-gray-700"
+                    }`}
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
               <li className="mt-3 border-t border-gray-100 pt-3">
                 <a
-                  href="#contact"
+                  href="/contact"
                   onClick={handleLinkClick}
                   className="block rounded-full bg-indigo-500 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-indigo-600"
                 >
