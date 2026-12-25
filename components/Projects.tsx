@@ -21,6 +21,23 @@ const projects = [
     icon: (<svg className="h-12 w-12 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" /></svg>),
   },
   {
+    id: 6,
+    title: "Facility Booking",
+    description:
+      "Booking and payments platform in daily use at a 25,000+ sq ft multi-sport facility: schedules, rentals, deposits and running balances, built and maintained with my AI coding team.",
+    tech: ["Next.js", "React", "TypeScript", "PostgreSQL", "Supabase", "Drizzle", "Stripe", "Playwright", "Tailwind CSS"],
+    liveUrl: "#",
+    githubUrl: "#",
+    image: "",
+    status: "In daily use · private",
+    gradient: "from-sky-400 via-blue-500 to-indigo-600",
+    icon: (
+      <svg className="h-12 w-12 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+      </svg>
+    ),
+  },
+  {
     id: 4,
     title: "Cookfectionary",
     description:
@@ -181,7 +198,9 @@ function ProjectCard({ project }: { project: typeof projects[0] }) {
               Live Demo
             </a>
           ) : (
-            <span className="text-sm text-gray-300">Coming soon</span>
+            <span className={`text-sm ${project.status ? "font-semibold text-emerald-600" : "text-gray-300"}`}>
+              {project.status ?? "Coming soon"}
+            </span>
           )}
 
           {hasLiveUrl && hasGithubUrl && <span className="text-gray-200">·</span>}
