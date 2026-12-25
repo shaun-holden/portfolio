@@ -15,7 +15,7 @@ const projects = [
     status: "In daily use",
     appStore: "https://apps.apple.com/us/app/gymhub-team-manager/id6773742640",
     playStore: "https://play.google.com/store/apps/details?id=live.gymhub.twa",
-    description: "Real-world SaaS payment platform for competitive gymnastics programs. Gym owners and coaches collect and manage competition fees through a streamlined, Stripe-powered workflow.",
+    description: "Gym management platform that runs a whole gym from one place: competitive teams with seasons, rosters, meet fees and payment plans, plus recreational classes with enrollment, tuition, waitlists and a front-desk POS. Parents pay through Stripe.",
     tech: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Stripe", "Railway", "Tailwind CSS"],
     liveUrl: "https://gymhub.live",
     githubUrl: "#",
