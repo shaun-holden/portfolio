@@ -17,6 +17,18 @@ export const LINKEDIN_PROFILE = "https://linkedin.com/in/deshaun-holden-17791011
 
 export const notes: Note[] = [
   {
+    slug: "coach-by-day",
+    title: "Elite gymnastics coach by day. Manager of six AI coding agents by night.",
+    publishAt: "2026-11-14T10:00:00-05:00",
+    summary: "Every athlete has one job, nobody competes without the coach's OK, and every fall becomes a drill. My AI agents work the same way.",
+    body: [
+      "I coach elite gymnasts. I also run a live gym-management app with real customer payments, built and maintained with a team of six AI coding agents.",
+      "Coaching taught me the system: every athlete has one job in the routine, nobody competes without the coach's OK, and every fall becomes a drill.",
+      "My agents work the same way. Each has a written role. None can hand work to another. Nothing ships without my approval. And every mistake becomes a rule.",
+      "Over the next few weeks I'll share the rules, and the mistakes behind them.",
+    ],
+  },
+  {
     slug: "nine-hours-idle",
     title: "My AI team sat idle for nine hours",
     publishAt: "2026-12-29T10:00:00-05:00",
